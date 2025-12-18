@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Draw</title>
+<style>
+body{text-align:center;font-family:sans-serif}
+.gift{width:200px;height:200px;background:red;margin:auto;cursor:pointer}
+.social-footer{margin-top:40px;background:#222;color:white;padding:20px}
+.social-links a{color:#f1c40f;margin:0 10px}
+</style>
+</head>
+<body>
+
+<h1>Hello {{ drawer_name }}</h1>
+
+<form method="POST" action="{{ url_for('reveal_partner', group_id=group_id, user_id=user_id) }}">
+<button class="gift">🎁</button>
+</form>
+
+<footer class="social-footer">
+<div class="social-links">
+<a href="https://github.com/7-PRADEEP">GitHub</a>
+<a href="https://www.linkedin.com/in/pradeepkumar-sf/">LinkedIn</a>
+<!-- Portfolio later -->
+</div>
+</footer>
+
+</body>
+</html>

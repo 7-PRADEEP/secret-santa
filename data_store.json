@@ -1,0 +1,19 @@
+{
+    "groups": {
+        "G5G1QW": {
+            "group_name": "Happy",
+            "secret_group_code": "AISNSBJA",
+            "participants": {
+                "X68CBC79": {
+                    "name": "pradeep",
+                    "pin_hash": "scrypt:32768:8:1$z4ZvTVfGeTW4csei$487099ec2eda90cb4cc0a615e14c176571ef9278202598c98aa38a71b10ba33da850c30c74de5a034723d90c06016923f4ee386851c3c3234297e31ffe9b0d5e"
+                },
+                "X4698DB2": {
+                    "name": "tejas",
+                    "pin_hash": "scrypt:32768:8:1$iztkAf6hMPpob6sn$40f96c4c133706632bf1d4f0f54b09e7d47a1c6ee14a87ba90a88fb7c11b4a771cc1c2d32d5234adc3fbdf1822eeab276b58fcebdad67fbc20d50cc463603f2a"
+                }
+            },
+            "matches": {}
+        }
+    }
+}

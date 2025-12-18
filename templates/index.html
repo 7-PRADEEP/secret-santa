@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🎁 Secret Santa Group Organizer 🎅</title>
+    <style> 
+        body { font-family: sans-serif; text-align: center; background-color: #f4f4f4; padding: 20px; }
+        .container { display: flex; justify-content: center; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
+        .box { border: 2px solid #ccc; padding: 25px; border-radius: 10px; width: 300px; background-color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .create-box { border-color: #28a745; }
+        .join-box { border-color: #007bff; }
+        .play-box { border-color: #ffc107; }
+        input { width: 100%; padding: 10px; margin: 5px 0 15px; border-radius: 4px; border: 1px solid #ccc; }
+        button { width: 100%; padding: 10px; border-radius: 5px; border: none; font-weight: bold; cursor: pointer; }
+        .create-btn { background: #28a745; color: white; }
+        .join-btn { background: #007bff; color: white; }
+        .play-btn { background: #ffc107; }
+        .error { background: #fdd; color: red; padding: 10px; border-radius: 5px; }
+        .success { background: #ddf; color: green; padding: 10px; border-radius: 5px; }
+
+        .social-footer {
+            margin-top: 50px;
+            padding: 20px;
+            background: #222;
+            color: white;
+            border-radius: 10px;
+        }
+        .social-links a {
+            margin: 0 10px;
+            color: #f1c40f;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Welcome to Secret Santa Group Organizer 🎄</h1>
+
+{% if error_join %}<p class="error">{{ error_join }}</p>{% endif %}
+{% if success_join %}<p class="success">{{ success_join }}</p>{% endif %}
+{% if error_play %}<p class="error">{{ error_play }}</p>{% endif %}
+
+<div class="container">
+
+    <div class="box create-box">
+        <h2>Create Group (Admin)</h2>
+        <a href="{{ url_for('admin_setup') }}"><button class="create-btn">Create Group</button></a>
+    </div>
+
+    <div class="box join-box">
+        <h2>Join Group</h2>
+        <form method="POST" action="{{ url_for('join_group') }}">
+            <input name="secret_group_code_join" placeholder="Group Code" required oninput="this.value=this.value.toUpperCase()">
+            <input name="participant_name" placeholder="Your Name" required>
+            <input type="password" name="personal_pin" placeholder="4-digit PIN" maxlength="4" required>
+            <button class="join-btn">Join</button>
+        </form>
+    </div>
+
+    <div class="box play-box">
+        <h2>Play Game</h2>
+        <form method="POST" action="{{ url_for('play_game') }}">
+            <input name="secret_group_code_play" placeholder="Group Code" required oninput="this.value=this.value.toUpperCase()">
+            <input name="participant_name_play" placeholder="Your Name" required>
+            <input type="password" name="personal_pin_play" placeholder="PIN" maxlength="4" required>
+            <button class="play-btn">Play</button>
+        </form>
+    </div>
+
+</div>
+
+<footer class="social-footer">
+    <p>👨‍💻 Connect with the Developer</p>
+    <div class="social-links">
+        <a href="https://github.com/7-PRADEEP" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/pradeepkumar-sf/" target="_blank">LinkedIn</a>
+        <!-- <a href="https://your-portfolio-link.com">Portfolio</a> -->
+    </div>
+</footer>
+
+</body>
+</html>

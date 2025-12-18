@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Results</title>
+<style>
+body{text-align:center;font-family:sans-serif}
+.social-footer{margin-top:40px;background:#222;color:white;padding:20px}
+.social-links a{color:#f1c40f;margin:0 10px}
+</style>
+</head>
+<body>
+
+<h1>Group: {{ group_name }}</h1>
+<h2>Share Code: {{ secret_group_code }}</h2>
+
+<ul>
+{% for p_id, p in participants.items() %}
+<li>{{ p.name }}</li>
+{% endfor %}
+</ul>
+
+{% if not is_matched %}
+<a href="{{ url_for('admin_launch_draw', group_id=group_id) }}"><button>Launch Draw</button></a>
+{% else %}
+<p>Draw Completed</p>
+{% endif %}
+
+<footer class="social-footer">
+<div class="social-links">
+<a href="https://github.com/7-PRADEEP">GitHub</a>
+<a href="https://www.linkedin.com/in/pradeepkumar-sf/">LinkedIn</a>
+<!-- Portfolio later -->
+</div>
+</footer>
+
+</body>
+</html>
